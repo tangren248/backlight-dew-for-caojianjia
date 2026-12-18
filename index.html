@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>逆光白露 · Backlight & White Dew — For 曹蒹葭</title>
+    <meta name="description" content="孙燕姿 Stefanie Sun 2000–2007 八首跨专金曲专属 3D 赛博圣诞树 · Edition for 曹蒹葭" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Great+Vibes&family=Montserrat:wght@200;300;400&family=Noto+Serif+SC:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./index-Cnkznqhv.js"></script>
+    <link rel="modulepreload" crossorigin href="./three--q59DX3e.js">
+    <link rel="stylesheet" crossorigin href="./index-BTTItac9.css">
+  </head>
+  <body>
+    <!-- Fullscreen 3D WebGL Canvas -->
+    <div id="canvas-container" aria-label="逆光白露 孙燕姿赛博圣诞树 For 曹蒹葭"></div>
+
+    <!-- Act 1 Whisper Subtitle beneath "Merry Christmas" Frost Calligraphy -->
+    <div id="act1-subtitle" class="act1-subtitle" aria-hidden="true">For 曹蒹葭</div>
+
+    <!-- Subtle 3D Hover Tooltip -->
+    <div id="hover-tooltip" class="hover-tooltip" aria-hidden="true"></div>
+
+    <!-- Whisper Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Opening Unboxing Ritual: Poetic Title + Whisper-Light Frosted 8-Filmstrip -->
+    <section id="unbox-overlay" class="unbox-overlay">
+      <div class="unbox-inner">
+        <p class="unbox-catalog">STEFANIE SUN · ARCHIVE 2000–2007</p>
+
+        <h1 class="unbox-zh">逆光白露</h1>
+        <p class="unbox-en">BACKLIGHT &amp; WHITE DEW</p>
+        <p class="unbox-meta">2000–2007 · FOR 曹蒹葭</p>
+
+        <div class="lightbox-tray" id="unbox-lightbox-trigger" title="点击任一微光胶片或下方按钮启封礼物">
+          <div id="lightbox-slides" class="lightbox-slides"></div>
+          <p id="slide-hover-readout" class="slide-hover-readout">八帧岁月切片 · 内含五首完整版</p>
+        </div>
+
+        <button id="unbox-btn" class="unbox-btn" type="button">
+          点亮白露 · 启封礼物
+        </button>
+      </div>
+    </section>
+
+    <!-- Frameless Editorial HUD -->
+    <div id="hud" class="hud hidden">
+      <header class="hud-top">
+        <div class="brand">
+          <div class="brand-zh">逆光白露</div>
+          <div class="brand-en">BACKLIGHT &amp; WHITE DEW</div>
+          <div class="brand-sub">2000–2007 · FOR 曹蒹葭</div>
+        </div>
+
+        <nav class="hud-nav" aria-label="导航">
+          <button id="btn-tracks" class="nav-link" type="button">Tracklist</button>
+          <button id="btn-letter" class="nav-link" type="button">Letter</button>
+          <button id="btn-mode-toggle" class="nav-link" type="button">Backlight</button>
+        </nav>
+      </header>
+
+      <footer class="hud-bottom">
+        <div id="lyric-wrap" class="lyric-wrap">
+          <p id="lyric-primary" class="lyric-primary">我怀念的是无话不说，我怀念的是一起做梦</p>
+          <p id="lyric-secondary" class="lyric-secondary">我怀念的，是争吵以后，还是想要爱你的冲动</p>
+        </div>
+
+        <div class="track-line">
+          <button id="btn-prev" class="mini-ctrl" type="button" aria-label="上一首" title="上一首">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+            </svg>
+          </button>
+
+          <button id="track-meta-trigger" class="track-meta-text" type="button" title="打开曲目档案">
+            <span id="player-num" class="track-num-inline">08</span>
+            <span id="player-title" class="track-title-inline">我怀念的</span>
+            <span class="track-dash">—</span>
+            <span class="track-artist-inline">孙燕姿</span>
+            <span id="player-weather" class="track-weather-inline">逆光白露</span>
+            <span id="player-badge" class="track-full-badge">完整版</span>
+          </button>
+
+          <button id="btn-play" class="mini-ctrl play-ctrl" type="button" aria-label="播放或暂停" title="播放 / 暂停">
+            <svg id="icon-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="display:none">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg id="icon-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+            </svg>
+          </button>
+
+          <button id="btn-next" class="mini-ctrl" type="button" aria-label="下一首" title="下一首">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+            </svg>
+          </button>
+
+          <button id="btn-mute" class="mini-ctrl" type="button" aria-label="静音切换" title="静音">
+            <svg id="icon-vol" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            </svg>
+            <svg id="icon-muted" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" style="display:none">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="22" y1="9" x2="16" y2="15" />
+              <line x1="16" y1="9" x2="22" y2="15" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="seek-bar" class="hairline-progress" role="slider" aria-label="播放进度">
+          <div id="seek-fill" class="hairline-fill"></div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Minimal Archival Tracklist Drawer -->
+    <aside id="track-drawer" class="drawer" aria-hidden="true">
+      <div class="drawer-backdrop" id="drawer-backdrop"></div>
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <div class="drawer-album-row">
+            <img id="drawer-active-cover" src="./cover-07.jpg" alt="当前曲目专辑封面" class="drawer-cover" />
+            <div>
+              <p class="drawer-catalog">STEFANIE SUN · 2000–2007</p>
+              <h2 class="drawer-title">逆光白露</h2>
+              <p class="drawer-edition">FOR 曹蒹葭 · <span id="lit-counter">1 / 8</span></p>
+            </div>
+          </div>
+          <button id="drawer-close" class="minimal-close" type="button" aria-label="关闭">✕</button>
+        </div>
+
+        <ul id="track-list" class="track-list"></ul>
+
+        <div class="drawer-foot">
+          <span id="source-status">当前播放：完整版珍藏音频</span>
+          <span class="drawer-tip">· 点击右侧 ↑ 可替换为本地音频</span>
+        </div>
+      </div>
+    </aside>
+
+    <input id="local-audio-input" type="file" accept="audio/*" hidden />
+
+    <!-- Minimal Editorial Letter Modal for 曹蒹葭 -->
+    <div id="letter-modal" class="modal" aria-hidden="true">
+      <div class="modal-backdrop" id="letter-backdrop"></div>
+      <div class="letter-card" role="dialog" aria-modal="true" aria-labelledby="letter-salutation">
+        <button id="letter-close" class="minimal-close letter-close" type="button" aria-label="关闭信件">✕</button>
+
+        <div class="letter-head">
+          <img src="./cover-07.jpg" alt="孙燕姿 逆光" class="letter-cover" />
+          <div>
+            <p id="letter-eyebrow" class="letter-eyebrow"></p>
+            <h2 id="letter-salutation" class="letter-salutation"></h2>
+          </div>
+        </div>
+
+        <div id="letter-body" class="letter-body"></div>
+        <blockquote id="letter-quote" class="letter-quote"></blockquote>
+
+        <div class="letter-foot">
+          <div>
+            <p id="letter-signature" class="letter-signature"></p>
+            <p id="letter-tag" class="letter-tag"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
